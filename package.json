@@ -1,0 +1,13 @@
+{
+  "name": "modern-audio-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Rule-based WhatsApp Cloud API chatbot for Modern Audio Co. deployed on Vercel",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
