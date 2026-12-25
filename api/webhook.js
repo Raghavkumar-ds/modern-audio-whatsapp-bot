@@ -1,6 +1,6 @@
 const GRAPH_API_VERSION = 'v25.0';
 
-const GREETINGS = new Set(['hi', 'hello', 'hey', 'namaste', 'hii', 'start', 'Hi Modern Audio Co.', 'Hi Modern Audio Co., I\'d like to discuss an audio requirement.']);
+const GREETINGS = new Set(['hi', 'hello', 'hey', 'namaste', 'hii', 'start', 'hi modern audio co.', 'hi modern audio co., i\'d like to discuss an audio requirement.']);
 
 const WELCOME_TEXT =
   "Namaste 🙏 Welcome to Modern Audio Co., a trusted name in professional sound solutions. With roots in Chandni Chowk, we proudly serve venues and clients across India.";
