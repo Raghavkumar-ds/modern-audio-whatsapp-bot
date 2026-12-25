@@ -134,8 +134,10 @@ export default async function handler(req, res) {
     }
 
     const text = message?.text?.body?.trim().toLowerCase() ?? '';
+    const isGreeting = !buttonId && GREETINGS.has(text);
+    const isRequestWelcome = message?.type === 'request_welcome';
 
-    if (!buttonId && GREETINGS.has(text)) {
+    if (isRequestWelcome || isGreeting) {
       await sendWhatsAppMessage(from, buildTextPayload(WELCOME_TEXT));
       await sendWhatsAppMessage(from, buildQualificationPayload());
       return res.status(200).end();

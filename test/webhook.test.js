@@ -76,6 +76,27 @@ function createButtonWebhookBody(from, id, title) {
   };
 }
 
+function createRequestWelcomeWebhookBody(from) {
+  return {
+    entry: [
+      {
+        changes: [
+          {
+            value: {
+              messages: [
+                {
+                  from,
+                  type: 'request_welcome'
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  };
+}
+
 describe('WhatsApp Webhook Handler', () => {
   const originalEnv = { ...process.env };
   let fetchMock;
@@ -187,7 +208,7 @@ describe('WhatsApp Webhook Handler', () => {
         to: '919811675192',
         type: 'text',
         text: {
-          body: "Namaste 🙏 Welcome to Modern Audio Co. — Delhi's trusted name in professional sound, serving venues across India since Chandni Chowk."
+          body: 'Namaste 🙏 Welcome to Modern Audio Co., a trusted name in professional sound solutions. With roots in Chandni Chowk, we proudly serve venues and clients across India.'
         }
       });
 
@@ -212,6 +233,57 @@ describe('WhatsApp Webhook Handler', () => {
       });
     });
   }
+
+  it('sends two messages in order for request_welcome', async () => {
+    const req = {
+      method: 'POST',
+      body: createRequestWelcomeWebhookBody('919811675192')
+    };
+    const res = createMockRes();
+
+    await handler(req, res);
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(fetchMock.mock.callCount(), 2);
+
+    const [firstCall, secondCall] = fetchMock.mock.calls;
+    assert.equal(
+      firstCall.arguments[0],
+      'https://graph.facebook.com/v25.0/1234567890/messages'
+    );
+    assert.equal(firstCall.arguments[1].headers.Authorization, 'Bearer test_wa_token');
+
+    const firstBody = JSON.parse(firstCall.arguments[1].body);
+    assert.deepEqual(firstBody, {
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to: '919811675192',
+      type: 'text',
+      text: {
+        body: 'Namaste 🙏 Welcome to Modern Audio Co., a trusted name in professional sound solutions. With roots in Chandni Chowk, we proudly serve venues and clients across India.'
+      }
+    });
+
+    const secondBody = JSON.parse(secondCall.arguments[1].body);
+    assert.deepEqual(secondBody, {
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to: '919811675192',
+      type: 'interactive',
+      interactive: {
+        type: 'button',
+        body: {
+          text: 'Are you looking for a sound system for your space?'
+        },
+        action: {
+          buttons: [
+            { type: 'reply', reply: { id: 'ans_yes', title: 'Yes' } },
+            { type: 'reply', reply: { id: 'ans_no', title: 'No' } }
+          ]
+        }
+      }
+    });
+  });
 
   it('replies and logs { phone, answer: "yes" } when customer taps ans_yes', async () => {
     const logMock = mock.method(console, 'log', () => {});
