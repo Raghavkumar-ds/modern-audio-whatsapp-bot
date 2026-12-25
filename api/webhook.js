@@ -3,7 +3,7 @@ const GRAPH_API_VERSION = 'v25.0';
 const GREETINGS = new Set(['hi', 'hello', 'hey', 'namaste', 'hii', 'start']);
 
 const WELCOME_TEXT =
-  "Namaste 🙏 Welcome to Modern Audio Co. — Delhi's trusted name in professional sound, serving venues across India since Chandni Chowk.";
+  "Namaste 🙏 Welcome to Modern Audio Co., a trusted name in professional sound solutions. With roots in Chandni Chowk, we proudly serve venues and clients across India.";
 
 const QUALIFICATION_BODY = 'Are you looking for a sound system for your space?';
 
